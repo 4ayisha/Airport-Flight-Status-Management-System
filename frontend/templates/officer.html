@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Officer Dashboard — SkyPort International</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dashboard-page">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle small">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1L15 22v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+      </div>
+      <span>SkyPort Officer</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="flights">
+        <span class="nav-icon">✈</span> Update Flights
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar officer-avatar">O</div>
+        <div>
+          <div class="user-name">{{ username }}</div>
+          <div class="user-role">Airport Officer</div>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn btn-ghost btn-small">Logout</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <h1>Flight Status Updates</h1>
+        <p class="muted">Update status, gate, and departure time for assigned flights</p>
+      </div>
+      <div class="clock-box small">
+        <div class="clock-time" id="clock-time">--:--:--</div>
+        <div class="clock-date" id="clock-date">Loading...</div>
+      </div>
+    </header>
+
+    <div class="permission-banner">
+      <strong>Officer permissions:</strong> You can update flight status,
+      gate number, and departure time. Adding or deleting flights and managing
+      users requires administrator privileges.
+    </div>
+
+    <section class="view active">
+      <div class="view-toolbar">
+        <input type="text" id="flight-search" class="input-field"
+               placeholder="Search flights..." />
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Flight #</th>
+              <th>Airline</th>
+              <th>Destination</th>
+              <th>Departure</th>
+              <th>Gate</th>
+              <th>Terminal</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="flights-tbody">
+            <tr><td colspan="8" class="loading-cell">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Officer update modal -->
+  <div class="modal-backdrop" id="update-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Update Flight <span id="upd-flight-num"></span></h2>
+        <button class="modal-close" data-close>×</button>
+      </div>
+      <form id="update-form" class="modal-body">
+        <input type="hidden" id="upd-id" />
+        <div class="form-group">
+          <label>Status</label>
+          <select id="upd-status" required>
+            <option>On Time</option>
+            <option>Boarding</option>
+            <option>Delayed</option>
+            <option>Cancelled</option>
+            <option>Departed</option>
+            <option>Arrived</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Gate Number</label>
+            <input type="text" id="upd-gate" placeholder="e.g. A3" />
+          </div>
+          <div class="form-group">
+            <label>Departure Time</label>
+            <input type="datetime-local" id="upd-departure" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/officer.js') }}"></script>
+</body>
+</html>

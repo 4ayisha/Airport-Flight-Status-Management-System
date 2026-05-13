@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPort International — Flight Status</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="public-page">
+
+  <!-- ========== HEADER ========== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1L15 22v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SKYPORT INTERNATIONAL</h1>
+        <p class="tagline">Live Flight Information System</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="clock-box">
+        <div class="clock-time" id="clock-time">--:--:--</div>
+        <div class="clock-date" id="clock-date">Loading...</div>
+      </div>
+      <a href="{{ url_for('login_page') }}" class="btn btn-primary">Staff Login</a>
+    </div>
+  </header>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-number" id="stat-total">0</div>
+      <div class="stat-label">Total Flights</div>
+    </div>
+    <div class="stat-card on-time">
+      <div class="stat-number" id="stat-ontime">0</div>
+      <div class="stat-label">On Time</div>
+    </div>
+    <div class="stat-card boarding">
+      <div class="stat-number" id="stat-boarding">0</div>
+      <div class="stat-label">Boarding</div>
+    </div>
+    <div class="stat-card delayed">
+      <div class="stat-number" id="stat-delayed">0</div>
+      <div class="stat-label">Delayed</div>
+    </div>
+    <div class="stat-card cancelled">
+      <div class="stat-number" id="stat-cancelled">0</div>
+      <div class="stat-label">Cancelled</div>
+    </div>
+  </section>
+
+  <!-- ========== CONTROLS ========== -->
+  <section class="controls">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input"
+             placeholder="Search flight number, airline or destination..." />
+    </div>
+    <select id="status-filter">
+      <option value="">All Statuses</option>
+      <option>On Time</option>
+      <option>Boarding</option>
+      <option>Delayed</option>
+      <option>Cancelled</option>
+      <option>Departed</option>
+      <option>Arrived</option>
+    </select>
+    <div class="refresh-indicator">
+      <span class="pulse-dot"></span>
+      <span>Auto-refresh: <span id="refresh-counter">10</span>s</span>
+    </div>
+  </section>
+
+  <!-- ========== FLIGHT BOARD ========== -->
+  <main class="board-container">
+    <div class="board-header-row">
+      <div>FLIGHT</div>
+      <div>AIRLINE</div>
+      <div>DESTINATION</div>
+      <div>DEPARTURE</div>
+      <div>GATE</div>
+      <div>TERMINAL</div>
+      <div>STATUS</div>
+    </div>
+    <div id="flight-board" class="board-body">
+      <div class="loading-row">
+        <div class="spinner"></div>
+        <span>Loading flight data...</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 SkyPort International Airport · Flight Status Management System</p>
+    <p class="footer-small">A real-time DBMS project · Powered by Flask &amp; SQLite</p>
+  </footer>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/public.js') }}"></script>
+</body>
+</html>
